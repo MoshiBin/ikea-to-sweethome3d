@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>IKEA GLB → Sweet Home 3D Converter</title>
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+<main>
+  <h1>IKEA GLB → Sweet Home 3D</h1>
+  <p class="lede">
+    Drop a <code>.glb</code> file downloaded from IKEA. You'll get back a
+    <code>.zip</code> containing a Collada <code>.dae</code> + textures that you can import
+    directly into Sweet Home 3D (Furniture → Import furniture…).
+  </p>
+
+  <div id="drop" class="drop">
+    <p>Drop GLB files here, or</p>
+    <input type="file" id="file" accept=".glb,model/gltf-binary" multiple />
+  </div>
+
+  <ul id="log" class="log"></ul>
+
+  <details class="notes">
+    <summary>Notes</summary>
+    <ul>
+      <li>Colors and textures from glTF PBR materials are written to the Collada effect as <code>diffuse</code>.</li>
+      <li>Glass/transparent surfaces use alpha sampled from the texture.</li>
+      <li>Vertex transforms are baked into world space so the model assembles correctly.</li>
+      <li>UV V coordinates are flipped for Collada convention.</li>
+      <li>Everything happens locally in your browser — no upload.</li>
+    </ul>
+  </details>
+</main>
+<script type="module" src="script.js?v=8"></script>
+</body>
+</html>
